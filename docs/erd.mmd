@@ -1,0 +1,80 @@
+erDiagram
+    USER ||--o{ COURSE : "giảng dạy (teacher)"
+    CATEGORY |o--o{ COURSE : "phân loại"
+    USER ||--o{ ENROLLMENT : "ghi danh (student)"
+    COURSE ||--o{ ENROLLMENT : "có"
+    COURSE ||--o{ MATERIAL : "chứa"
+    COURSE ||--o{ ASSIGNMENT : "chứa"
+    USER ||--o{ MATERIAL_PROGRESS : "đã học (student)"
+    MATERIAL ||--o{ MATERIAL_PROGRESS : "được đánh dấu"
+    ASSIGNMENT ||--o{ SUBMISSION : "nhận"
+    USER ||--o{ SUBMISSION : "nộp (student)"
+
+    USER {
+        ObjectId _id PK
+        string name
+        string email UK
+        string password "bcrypt hash"
+        string role "admin | teacher | student"
+        boolean isActive
+        date createdAt
+        date updatedAt
+    }
+    CATEGORY {
+        ObjectId _id PK
+        string name
+        string nameKey UK "tên chữ thường, chống trùng"
+        string description
+    }
+    COURSE {
+        ObjectId _id PK
+        string title
+        string description
+        ObjectId category FK
+        ObjectId teacher FK
+        string status "open | closed"
+        date createdAt
+        date updatedAt
+    }
+    ENROLLMENT {
+        ObjectId _id PK
+        ObjectId course FK
+        ObjectId student FK
+        date createdAt
+    }
+    MATERIAL {
+        ObjectId _id PK
+        ObjectId course FK
+        string title
+        string type "pdf | file | video | reading"
+        string url
+        string content
+        object file "originalName, storedName"
+        date createdAt
+    }
+    MATERIAL_PROGRESS {
+        ObjectId _id PK
+        ObjectId student FK
+        ObjectId material FK
+        date createdAt
+    }
+    ASSIGNMENT {
+        ObjectId _id PK
+        ObjectId course FK
+        string title
+        string description
+        date dueDate
+        number maxScore
+        date createdAt
+    }
+    SUBMISSION {
+        ObjectId _id PK
+        ObjectId assignment FK
+        ObjectId student FK
+        string textContent
+        object file "originalName, storedName"
+        date submittedAt
+        number score
+        string feedback
+        date gradedAt
+    }

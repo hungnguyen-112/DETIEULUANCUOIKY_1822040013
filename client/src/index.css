@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  Hệ thống thiết kế "vở học sinh":
+  - ink: xanh mực (màu chủ đạo, như bút mực xanh)
+  - pen: đỏ mực chấm bài (chỉ dùng cho điểm số, nhận xét, thao tác xóa)
+  - paper: giấy trắng xanh nhạt có ô ly mờ
+*/
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-pen: "Patrick Hand", "Bricolage Grotesque Variable", cursive;
+
+  --color-paper: #f4f7fc;
+  --color-grid: #e4eaf6;
+
+  --color-ink-50: #eef3ff;
+  --color-ink-100: #dce6ff;
+  --color-ink-200: #bccdf8;
+  --color-ink-300: #90a9ec;
+  --color-ink-400: #5f80dc;
+  --color-ink-500: #3a5fca;
+  --color-ink-600: #2748ae;
+  --color-ink-700: #1f3a8f;
+  --color-ink-800: #1b3074;
+  --color-ink-900: #172859;
+  --color-ink-950: #0f1a3d;
+
+  --color-pen-50: #fff1ef;
+  --color-pen-100: #ffdcd7;
+  --color-pen-200: #ffbcb4;
+  --color-pen-300: #f59a90;
+  --color-pen-400: #ec6b5e;
+  --color-pen-500: #e0473a;
+  --color-pen-600: #c9352a;
+  --color-pen-700: #a42a21;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-950);
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-ink-500); outline-offset: 2px; }
+  ::selection { background: var(--color-ink-100); }
+}
+
+/* Bìa vở: kẻ ngang rất mờ trên nền màu */
+.cover-lines {
+  background-image: repeating-linear-gradient(
+    to bottom, transparent 0, transparent 13px, rgb(255 255 255 / 0.14) 13px, rgb(255 255 255 / 0.14) 14px
+  );
+}
+
+/* Điểm số viết bằng bút đỏ */
+.pen-score { font-family: var(--font-pen); color: var(--color-pen-600); line-height: 1; }
+
+/* Một chuyển động duy nhất: nét bút khoanh điểm khi vào trang đăng nhập */
+@keyframes pen-draw { to { stroke-dashoffset: 0; } }
+.pen-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pen-draw 0.9s 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pen-stroke { animation: none; stroke-dashoffset: 0; }
+  * { transition-duration: 0.01ms !important; }
+}
